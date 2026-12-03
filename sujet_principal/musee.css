@@ -27,7 +27,7 @@ html, body {
 }
 
 body {
-    background-color: var(--navy);
+    background-color: #F5F5DC,;
     font-family: 'Inter', sans-serif;
     color: var(--text);
     padding-top: var(--navbar-height);

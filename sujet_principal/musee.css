@@ -57,6 +57,25 @@ nav {
     position: relative;
 }
 
+.nav-menu {
+    position: fixed;
+    top: var(--navbar-height, 70px);
+    bottom: 0;             /* le menu s'arrête au bas de l'écran */
+    height: auto;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;      /* permet de faire défiler la liste */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding-bottom: 2rem;
+}
+
+.nav-menu li {
+    flex-shrink: 0;        /* empêche les éléments de s'écraser */
+}
+
 .logo {
     font-family: 'Orbitron', sans-serif;
     font-size: 1.2rem;

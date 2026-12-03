@@ -40,7 +40,7 @@ nav {
     left: 0;
     width: 100%;
     height: var(--navbar-height);
-    background: rgba(5, 13, 26, 0.95);
+    background: #722F37;
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(0, 212, 255, 0.3);
     z-index: 1000;

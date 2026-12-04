@@ -80,6 +80,15 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const catastropheFukushima = {
+        titre:"Catastrophe de Fukushima",
+        date:"2011",
+        description:"Un séisme et un tsunami provoquent un grave accident nucléaire au Japon.",
+        image:"assets/png/2011.png",
+        alt:"Un tsunami submerge une ville côtière japonaise.",
+        lien:"",
+};
+const reussites = [catastropheFukushima];
 </script>
 </body>
 </html>

@@ -80,6 +80,17 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const ralentissementVieillissement = {
+        titre:"Ralentissement du vieillissement cellulaire",
+        date:"2036",
+        description:"Projection : une découverte pourrait ralentir le vieillissement de certaines cellules humaines.",
+        image:"assets/png/ralentissement-vieillissement.png",
+        alt:"Illustration de cellules humaines étudiées en laboratoire.",
+        lien:"",
+};
+
+const reussites = [ralentissementVieillissement];
+    
 </script>
 </body>
 </html>

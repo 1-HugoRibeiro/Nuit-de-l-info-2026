@@ -80,6 +80,16 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const robotsHumanoides = {
+        titre:"Premiers robots humanoïdes employés à grande échelle",
+        date:"2027",
+        description:"Projection : les robots humanoïdes pourraient être employés à grande échelle pour réaliser diverses tâches.",
+        image:"assets/png/robos.png",
+        alt:"Robot humanoïde blanc et gris debout face à l'objectif.",
+        lien:"",
+};
+
+const reussites = [robotsHumanoides];
 </script>
 </body>
 </html>

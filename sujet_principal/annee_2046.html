@@ -80,6 +80,19 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+    };
+
+const fusionNucleaire = {
+        titre:"Maîtrise de la fusion nucléaire",
+        date:"2046",
+        description:"Projection : une avancée pourrait rendre la fusion nucléaire exploitable pour produire une énergie abondante.",
+        image:"assets/png/fusionNuclair.png",
+        alt:"Vue futuriste d'un réacteur à fusion contenant un anneau de plasma lumineux.",
+        lien:"",
+};
+    const reussites = [
+        fusionNucleaire
+];
 </script>
 </body>
 </html>

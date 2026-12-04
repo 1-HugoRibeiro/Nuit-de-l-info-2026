@@ -80,6 +80,21 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+    };
+
+const lancementJamesWebb = {
+        titre:"Lancement du télescope spatial James-Webb",
+        date:"2021",
+        description:"Il ouvre de nouvelles possibilités pour observer l'Univers et étudier les premières galaxies.",
+        image:"assets/png/2021.png",
+        alt:"Télescope spatial James-Webb déployé dans une salle blanche avant son lancement.",
+        lien:"",
+};
+    };
+
+const reussites = [
+        lancementJamesWebb,
+    ];
 </script>
 </body>
 </html>

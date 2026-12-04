@@ -80,6 +80,17 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+
+const referendumBrexit = {
+        titre:"Référendum sur le Brexit",
+        date:"2016",
+        description:"Les Britanniques votent en faveur de la sortie du Royaume-Uni de l'Union européenne.",
+        image:"assets/png/2016.png",
+        alt:"Le mot « Brexit » sur les drapeaux britannique et européen.",
+        lien:"",
+};
+
+const reussites = [referendumBrexit];
 </script>
 </body>
 </html>

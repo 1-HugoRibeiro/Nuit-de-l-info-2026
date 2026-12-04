@@ -80,6 +80,16 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+
+const celluleSynthetique = {
+        titre:"Création de la première cellule synthétique",
+        date:"2010",
+        description:"Une avancée majeure dans le domaine de la biologie artificielle.",
+        image:"assets/png/2010.png",
+        alt:"Illustration d'une cellule contenant de l'ADN et des molécules.",
+        lien:"",
+};
+const reussites = [celluleSynthetique];
 </script>
 </body>
 </html>

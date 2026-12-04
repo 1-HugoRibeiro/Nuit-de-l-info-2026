@@ -29,6 +29,10 @@ function genererSalle() {
     matrice.remove();
     matrice = null;
   }
+  if (piece) {
+    piece.remove();
+    piece = null;
+  }
   coffreOuvert = false;
 
   // Apparition du coffre (30 % de chances)

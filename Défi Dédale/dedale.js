@@ -115,11 +115,14 @@ document.addEventListener('keydown', function(event) {
     const rectMatrice = matrice.getBoundingClientRect();
 
     if (rectPerso.bottom >= rectMatrice.top && rectPerso.top <= rectMatrice.bottom && rectPerso.right >= rectMatrice.left && rectPerso.left <= rectMatrice.right) {
-      let proba_salle = 0.8;
+      let proba_salle = Math.random();
       if (proba_salle < 0.3) { 
-        window.location.href = "https://youtube.com";
+        window.location.href = "../Défi Casino/casino.html";
       } else if (proba_salle < 0.6) {
-        window.location.href = "https://wikipedia.com";
+        const n = Math.floor(Math.random() * 41) + 6;   // nombre entre 6 et 46
+        const annee = String(n).padStart(2, "0");        // 6 => "06", 23 => "23"
+
+        window.location.href = `../sujet_principal/annee_20${annee}.html`;
       } else {
         const site_casser = document.createElement('img');
         site_casser.src = 'casse_site.jpg';
@@ -167,7 +170,7 @@ function ouverture() {
     coffreOuvert = true;
     score++;
     coffre.src = "coffre_ouvert.gif";
-    if (Math.random() < 1) {
+    if (Math.random() < 0.5) {
       matrice = document.createElement('img');
       matrice.src = 'matrice.png';
       matrice.style.position = 'absolute';
@@ -176,6 +179,18 @@ function ouverture() {
       matrice.style.width = "200px";
       matrice.style.height = "200px";
       document.body.appendChild(matrice);
+    } else {
+      piece = document.createElement('img');
+      piece.src = 'piece.png';
+      piece.style.position = 'absolute';
+      piece.style.top = coffre.style.top;
+      piece.style.left = coffre.style.left;
+      piece.style.width = "200px";
+      piece.style.height = "200px";
+      document.body.appendChild(piece);
+      SetTimeout(() => {
+        piece.remove();
+      }, 200);
     }
   }
 }

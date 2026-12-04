@@ -80,6 +80,21 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+    };
+
+const chandrayaan3 = {
+        titre:"L'Inde réussit à poser une sonde près du pôle Sud de la Lune",
+        date:"2023",
+        description:"Une première mondiale réalisée par la mission Chandrayaan-3.",
+        image:"assets/png/chandrayaan-3.png",
+        alt:"Sonde indienne Chandrayaan-3 représentée près du pôle Sud lunaire.",
+        lien:"",
+};
+    };
+
+const reussites = [
+        chandrayaan3
+    ];
 </script>
 </body>
 </html>

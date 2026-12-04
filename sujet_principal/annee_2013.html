@@ -80,6 +80,17 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const revelationsSnowden = {
+        titre:"Révélations d'Edward Snowden",
+        date:"2013",
+        description:"Elles dévoilent l'ampleur de la surveillance numérique menée par les services de renseignement américains.",
+        image:"assets/png/2013.png",
+        alt:"Portrait d'Edward Snowden.",
+        lien:"",
+};
+    const reussites = [
+        revelationsSnowden
+        ];
 </script>
 </body>
 </html>

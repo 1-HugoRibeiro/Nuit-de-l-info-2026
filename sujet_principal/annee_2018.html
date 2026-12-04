@@ -80,6 +80,19 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+    };
+
+const sauvetageThamLuang = {
+        titre:"Sauvetage de la grotte de Tham Luang",
+        date:"2018",
+        description:"Douze jeunes footballeurs et leur entraîneur sont secourus après avoir été piégés dans une grotte en Thaïlande.",
+        image:"assets/png/sauvetage-tham-luang.png",
+        alt:"Sauvetage des jeunes footballeurs et de leur entraîneur dans la grotte de Tham Luang.",
+        lien:"",
+};
+    const reussites = [
+        sauvetageThamLuang
+        ];
 </script>
 </body>
 </html>

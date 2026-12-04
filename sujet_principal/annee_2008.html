@@ -80,6 +80,18 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+
+const electionObama = {
+        titre:"Élection de Barack Obama",
+        date:"2008",
+        description:"Il devient le premier président afro-américain des États-Unis.",
+        image:"assets/png/2008.png",
+        alt:"Portrait officiel de Barack Obama.",
+        lien:"",
+};
+const reussites = [
+        electionObama,
+];
 </script>
 </body>
 </html>

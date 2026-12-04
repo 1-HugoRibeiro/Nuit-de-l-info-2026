@@ -80,6 +80,19 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+
+const iphone = {
+        titre:"Lancement de l'iPhone",
+        date:"29 juin 2007",
+        description:" l'iPhone : un écran tactile, un téléphone et un accès à Internet dans un seul objet de poche, changeant à jamais l'industrie des smartphones",
+        image:"../image/2007.png",
+        alt:"Steve Jobs présente le premier iPhone.",
+        lien:"",
+}
+
+const reussites = [
+        creationTwitter,
+];
 </script>
 </body>
 </html>

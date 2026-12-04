@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roulette des pièces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../sujet_principal/musee.css">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: table de casino, sobre et chaleureuse
+   IDEA: une vraie roue posée sur un tapis vert, avec son gros bouton de borne juste dessous
+   PICTURE: la roue en grand, le bouton en dessous, rien d'autre
+   COLOUR and TYPE: feutre vert, laiton, rouge ; Alfa Slab One + Work Sans
+   LAYOUT: une colonne centrée, solde en haut, roue, bouton, résultat */
+:root{color-scheme:dark;--felt:#0f3b2c;--felt2:#0a2c20;--brass:#d9a83a;--cream:#f3ead8;--dim:#9fb8ab;--red:#c8202f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--cream);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(circle at 50% 38%,#16503b 0,var(--felt) 45%,var(--felt2) 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;max-width:560px;margin:auto;padding:12px 18px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100vh;height:100dvh;overflow:hidden}
+.stage{display:flex;flex-direction:column;align-items:center;width:100%}
+.top{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font:400 clamp(22px,5vw,30px)/1.05 "Alfa Slab One",serif;margin:0;color:var(--brass);letter-spacing:.01em}
+.bal{font-size:15px;color:var(--dim);white-space:nowrap}
+.bal b{font:400 22px "Alfa Slab One",serif;color:var(--cream);margin-right:4px;display:inline-block}
+.bal b.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.2);color:var(--brass)}}
+.wheelbox{position:relative;width:min(100%,460px,calc(100dvh - 362px));min-width:120px;aspect-ratio:1;margin-top:8px}
+#wheel{width:100%;height:100%;transition:transform 4.6s cubic-bezier(.12,.75,.12,1)}
+.pointer{position:absolute;left:50%;top:-10px;translate:-50% 0;width:36px;height:48px;z-index:2}
+.stand{width:min(60%,260px);height:18px;margin-top:-6px;background:linear-gradient(#b88a26,#7a5a14);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:2px}
+#go{margin-top:16px;width:clamp(80px,13dvh,120px);height:clamp(80px,13dvh,120px);flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;position:relative;
+ background:radial-gradient(circle at 50% 50%,#2a2a2a 0 58%,#111 59% 64%,#c9c9c9 65% 70%,#6d6d6d 71%);box-shadow:0 10px 0 #061a12,0 14px 24px #0008}
+#go span{position:absolute;inset:12%;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 38% 32%,#ff6b74,var(--red) 45%,#7d0f19);box-shadow:inset 0 -8px 0 #0004,0 8px 0 #5c0a12;
+ font:400 20px "Alfa Slab One",serif;color:#fff;text-shadow:0 2px 0 #0005;transition:transform .1s,box-shadow .1s}
+#go:active span,#go.down span{transform:translateY(6px);box-shadow:inset 0 -4px 0 #0004,0 2px 0 #5c0a12}
+#go:disabled{cursor:default}
+#go:disabled span{filter:saturate(.5) brightness(.8)}
+#go:focus-visible{outline:3px solid var(--brass);outline-offset:6px}
+.tip{margin:12px 0 0;font-size:14px;color:var(--dim)}
+kbd{font:600 13px "Work Sans",sans-serif;border:1px solid #ffffff40;border-radius:4px;padding:0 6px}
+#res{margin:8px 0 0;min-height:58px;text-align:center}
+#res strong{display:block;font:400 clamp(24px,6vw,34px)/1.1 "Alfa Slab One",serif}
+#res span{color:var(--dim);font-size:15px}
+#res.pop strong{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.good{color:var(--brass)}.bad{color:#ff6b74}
+.foot{font-size:13px;color:var(--dim);text-align:center}
+.foot button{font:inherit;color:var(--cream);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px 4px}
+.confetti{position:fixed;width:9px;height:13px;top:-20px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>La Roue des Pièces</h1>
+    <div class="bal" aria-live="polite"><b id="coins">10</b>pièces</div>
+  </div>
+
+  <div class="stage">
+  <div class="wheelbox">
+    <svg class="pointer" viewBox="0 0 36 48" aria-hidden="true"><path d="M18 46 3 12a15 15 0 1 1 30 0Z" fill="#d9a83a" stroke="#6e4f0f" stroke-width="2.5"/><circle cx="18" cy="15" r="4.5" fill="#6e4f0f"/></svg>
+    <svg id="wheel" viewBox="-200 -200 400 400" role="img" aria-label="Roulette"></svg>
+  </div>
+  <div class="stand" aria-hidden="true"></div>
+
+  <button id="go" aria-label="Lancer la roulette"><span>GO</span></button>
+  <p class="tip">10 pièces le tour · clique ou appuie sur <kbd>A</kbd></p>
+
+  <div id="res" aria-live="polite"><span>Tu as 10 pièces : de quoi faire un tour.</span></div>
+  </div>
+
+  <div class="foot"><button id="reset">Remettre le solde à 10</button></div>
+</div>
+
+<script>
+{
+const PRIZES=[
+  {txt:"10 000",val:10000,col:"#d9a83a",ink:"#2b1d02"},
+  {txt:"10",val:10,col:"#1c1c1c",ink:"#f3ead8"},
+  {txt:"50",val:50,col:"#b3202c",ink:"#f3ead8"},
+  {txt:"0",val:0,col:"#1c1c1c",ink:"#f3ead8"},
+  {txt:"TOUT\nPERDRE",val:"all",col:"#f3ead8",ink:"#b3202c"}
+];
+const N=PRIZES.length,SL=360/N;
+const $=id=>document.getElementById(id);
+const wheel=$('wheel'),go=$('go'),res=$('res');
+const pt=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
+
+let s=`<circle r="199" fill="#6e4f0f"/><circle r="192" fill="#d9a83a"/><circle r="178" fill="#6e4f0f"/>`;
+PRIZES.forEach((p,i)=>{
+  const a0=i*SL-SL/2,a1=a0+SL,[x0,y0]=pt(a0,175),[x1,y1]=pt(a1,175);
+  s+=`<path d="M0 0L${x0} ${y0}A175 175 0 0 1 ${x1} ${y1}Z" fill="${p.col}"/>`;
+  const lines=p.txt.split('\n'),fs=lines.length>1?19:(p.txt.length>3?26:38);
+  s+=`<g transform="rotate(${i*SL})" font-family="'Alfa Slab One',serif" fill="${p.ink}" text-anchor="middle" font-size="${fs}">`+
+     lines.map((l,j)=>`<text y="${-118+j*22}">${l}</text>`).join('')+
+     (p.val!=='all'?`<text y="-92" font-family="'Work Sans',sans-serif" font-weight="600" font-size="13" opacity=".75">pièces</text>`:'')+`</g>`;
+});
+for(let i=0;i<N;i++){const [x0,y0]=pt(i*SL-SL/2,30),[x1,y1]=pt(i*SL-SL/2,176);s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#d9a83a" stroke-width="3"/>`}
+for(let i=0;i<N*4;i++){const [x,y]=pt(i*360/(N*4)+SL/8,185);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff3cf"/>`}
+s+=`<circle r="40" fill="#6e4f0f"/><circle r="34" fill="#d9a83a"/><circle r="12" fill="#6e4f0f"/>`;
+wheel.innerHTML=s;
+
+let rot=0,busy=false;
+const COST=10,START=10;
+let coins=START;
+try{const v=localStorage.getItem('roue-pieces-v2');if(v!==null&&!isNaN(+v))coins=+v}catch(e){}
+const fmt=n=>n.toLocaleString('fr-FR');
+const show=()=>{go.disabled=busy||coins<COST;$('coins').textContent=fmt(coins);try{localStorage.setItem('roue-pieces-v2',coins)}catch(e){}};
+show();
+if(coins<COST)res.innerHTML=`<span>Plus assez de pièces pour jouer. Remets ton solde à 10.</span>`;
+else if(coins!==START)res.innerHTML=`<span>Content de te revoir.</span>`;
+
+function spin(){
+  if(busy)return;
+  if(coins<COST){res.className='';res.innerHTML=`<span>Il te faut ${COST} pièces pour jouer. Remets ton solde à 10.</span>`;return}
+  busy=true;coins-=COST;show();
+  go.classList.add('down');setTimeout(()=>go.classList.remove('down'),150);
+  const idx=Math.floor(Math.random()*N);
+  const target=360-idx*SL+(Math.random()-.5)*SL*.7;
+  const cur=((rot%360)+360)%360;
+  rot+=360*6+((target-cur+360)%360);
+  wheel.style.transform=`rotate(${rot}deg)`;
+  res.className='';res.innerHTML='<span>…</span>';
+  setTimeout(()=>done(PRIZES[idx]),matchMedia('(prefers-reduced-motion:reduce)').matches?100:4700);
+}
+function done(p){
+  let big,small,cls;
+  if(p.val==='all'){big='Tout perdu';small=coins?`Adieu les ${fmt(coins)} pièces qui restaient.`:'Il ne te restait plus rien.';cls='bad';coins=0}
+  else if(p.val===0){big='0 pièce';small=`Tu as payé ${COST} pièces pour rien.`;cls=''}
+  else{coins+=p.val;big=`+${fmt(p.val)} pièces`;small=p.val===10000?'Jackpot !':p.val===COST?'Tu récupères ta mise.':'Ajouté à ton solde.';cls='good';if(p.val===10000)confetti()}
+  busy=false;show();
+  const b=$('coins');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
+  res.innerHTML=`<strong class="${cls}">${big}</strong><span>${small}</span>`;
+  void res.offsetWidth;res.className='pop';
+  if(coins<COST)res.querySelector('span').textContent+=' Plus assez de pièces pour rejouer.';
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cols=['#d9a83a','#c8202f','#f3ead8'];
+  for(let i=0;i<80;i++){const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[i%3];
+    c.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.5+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}
+}
+go.addEventListener('click',spin);
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='a'&&!e.repeat){e.preventDefault();spin()}});
+$('reset').addEventListener('click',()=>{if(busy)return;coins=START;show();res.className='';res.innerHTML='<span>Solde remis à 10 pièces.</span>'});
+}
+</script>
+</body>
+<nav>
+    <div class="nav-container">
+        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo">
+            <img src="../sujet_principal/image/Logo.png" alt="Logo" class="logo-img">
+            Le musée des réussites de l'Humanité
+        </div>
+    </div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay"></div>
+<ul class="nav-menu" id="navMenu">
+    <li><a href="../sujet_principal/musee.html" class="active">Présentation</a></li>
+    <li><a href="../sujet_principal/annee_2006.html" class="active">Année 2006</a></li>
+    <li><a href="../sujet_principal/annee_2007.html" class="active">Année 2007</a></li>
+    <li><a href="../sujet_principal/annee_2008.html" class="active">Année 2008</a></li>
+    <li><a href="../sujet_principal/annee_2009.html" class="active">Année 2009</a></li>
+    <li><a href="../sujet_principal/annee_2010.html" class="active">Année 2010</a></li>
+    <li><a href="../sujet_principal/annee_2011.html" class="active">Année 2011</a></li>
+    <li><a href="../sujet_principal/annee_2012.html" class="active">Année 2012</a></li>
+    <li><a href="../sujet_principal/annee_2013.html" class="active">Année 2013</a></li>
+    <li><a href="../sujet_principal/annee_2014.html" class="active">Année 2014</a></li>
+    <li><a href="../sujet_principal/annee_2015.html" class="active">Année 2015</a></li>
+    <li><a href="../sujet_principal/annee_2016.html" class="active">Année 2016</a></li>
+    <li><a href="../sujet_principal/annee_2017.html" class="active">Année 2017</a></li>
+    <li><a href="../sujet_principal/annee_2018.html" class="active">Année 2018</a></li>
+    <li><a href="../sujet_principal/annee_2019.html" class="active">Année 2019</a></li>
+    <li><a href="../sujet_principal/annee_2020.html" class="active">Année 2020</a></li>
+    <li><a href="../sujet_principal/annee_2021.html" class="active">Année 2021</a></li>
+    <li><a href="../sujet_principal/annee_2022.html" class="active">Année 2022</a></li>
+    <li><a href="../sujet_principal/annee_2023.html" class="active">Année 2023</a></li>
+    <li><a href="../sujet_principal/annee_2024.html" class="active">Année 2024</a></li>
+    <li><a href="../sujet_principal/annee_2025.html" class="active">Année 2025</a></li>
+    <li><a href="../sujet_principal/annee_2026.html" class="active">Année 2026</a></li>
+    <li><a href="../Défi Dédale/Labyrinth.html" class="active"> Perdu dans le temps</a></li>
+    <li><a href="../sujet_principal/annee_2027.html" class="active">Année 2027</a></li>
+    <li><a href="../sujet_principal/annee_2028.html" class="active">Année 2028</a></li>
+    <li><a href="../sujet_principal/annee_2029.html" class="active">Année 2029</a></li>
+    <li><a href="../sujet_principal/annee_2030.html" class="active">Année 2030</a></li>
+    <li><a href="../sujet_principal/annee_2031.html" class="active">Année 2031</a></li>
+    <li><a href="../sujet_principal/annee_2032.html" class="active">Année 2032</a></li>
+    <li><a href="../sujet_principal/annee_2033.html" class="active">Année 2033</a></li>
+    <li><a href="../sujet_principal/annee_2034.html" class="active">Année 2034</a></li>
+    <li><a href="../sujet_principal/annee_2035.html" class="active">Année 2035</a></li>
+    <li><a href="../sujet_principal/annee_2036.html" class="active">Année 2036</a></li>
+    <li><a href="../sujet_principal/annee_2037.html" class="active">Année 2037</a></li>
+    <li><a href="../sujet_principal/annee_2038.html" class="active">Année 2038</a></li>
+    <li><a href="../sujet_principal/annee_2039.html" class="active">Année 2039</a></li>
+    <li><a href="../sujet_principal/annee_2040.html" class="active">Année 2040</a></li>
+    <li><a href="../sujet_principal/annee_2041.html" class="active">Année 2041</a></li>
+    <li><a href="../sujet_principal/annee_2042.html" class="active">Année 2042</a></li>
+    <li><a href="../sujet_principal/annee_2043.html" class="active">Année 2043</a></li>
+    <li><a href="../sujet_principal/annee_2044.html" class="active">Année 2044</a></li>
+    <li><a href="../sujet_principal/annee_2045.html" class="active">Année 2045</a></li>
+    <li><a href="../sujet_principal/annee_2046.html" class="active">Année 2046</a></li>
+</ul>
+</html>

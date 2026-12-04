@@ -80,6 +80,16 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const decouverteIa = {
+        titre:"Première découverte scientifique majeure par une IA",
+        date:"2031",
+        description:"Projection : une intelligence artificielle pourrait mener de manière autonome une découverte scientifique majeure.",
+        image:"assets/png/IAdecouverteMajeur.png",
+        alt:"Robot manipulant du matériel de laboratoire entouré de symboles scientifiques.",
+        lien:"",
+};
+
+const reussites = [decouverteIa];
 </script>
 </body>
 </html>

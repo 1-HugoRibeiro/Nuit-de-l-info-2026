@@ -80,6 +80,20 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+    };
+
+const vieExtraterrestre = {
+        titre:"Première preuve d'une vie extraterrestre",
+        date:"2044",
+        description:"Projection : une preuve scientifique de l'existence d'une vie extraterrestre pourrait être obtenue.",
+        image:"assets/png/ET.png",
+        alt:"Illustration d'un être extraterrestre gris sur fond transparent.",
+        lien:"",
+};
+    
+const reussites = [
+    vieExtraterrestre
+    ];
 </script>
 </body>
 </html>

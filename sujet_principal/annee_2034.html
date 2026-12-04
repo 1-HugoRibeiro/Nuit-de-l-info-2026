@@ -80,6 +80,16 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const baseLunaire = {
+        titre:"Construction d'une base scientifique permanente sur la Lune",
+        date:"2034",
+        description:"Projection : une base pourrait être construite afin d'établir une présence scientifique durable sur la Lune.",
+        image:"assets/png/base-lunaire.png",
+        alt:"Base lunaire avec habitats, serres et panneaux solaires sur la surface de la Lune.",
+        lien:"",
+};
+
+const reussites = [baseLunaire];
 </script>
 </body>
 </html>

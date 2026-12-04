@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Année 2012</title>
+    <link rel="stylesheet" href="musee.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo">
+            <img src="image/Logo.png" alt="Logo" class="logo-img">
+            The H1
+        </div>
+    </div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay"></div>
+<ul class="nav-menu" id="navMenu">
+    <li><a href="musee.html" class="active">Présentation</a></li>
+    <li><a href="annee_2006.html" class="active">Année 2006</a></li>
+    <li><a href="annee_2007.html" class="active">Année 2007</a></li>
+    <li><a href="annee_2008.html" class="active">Année 2008</a></li>
+    <li><a href="annee_2009.html" class="active">Année 2009</a></li>
+    <li><a href="annee_2010.html" class="active">Année 2010</a></li>
+    <li><a href="annee_2011.html" class="active">Année 2011</a></li>
+    <li><a href="annee_2012.html" class="active">Année 2012</a></li>
+    <li><a href="annee_2013.html" class="active">Année 2013</a></li>
+    <li><a href="annee_2014.html" class="active">Année 2014</a></li>
+    <li><a href="annee_2015.html" class="active">Année 2015</a></li>
+    <li><a href="annee_2016.html" class="active">Année 2016</a></li>
+    <li><a href="annee_2017.html" class="active">Année 2017</a></li>
+    <li><a href="annee_2018.html" class="active">Année 2018</a></li>
+    <li><a href="annee_2019.html" class="active">Année 2019</a></li>
+    <li><a href="annee_2020.html" class="active">Année 2020</a></li>
+    <li><a href="annee_2021.html" class="active">Année 2021</a></li>
+    <li><a href="annee_2022.html" class="active">Année 2022</a></li>
+    <li><a href="annee_2023.html" class="active">Année 2023</a></li>
+    <li><a href="annee_2024.html" class="active">Année 2024</a></li>
+    <li><a href="annee_2025.html" class="active">Année 2025</a></li>
+    <li><a href="annee_2026.html" class="active">Année 2026</a></li>
+    <li><a href="Labyrinth.html" class="active"> Perdu dans le temps</a></li>
+    <li><a href="annee_2027.html" class="active">Année 2027</a></li>
+    <li><a href="annee_2028.html" class="active">Année 2028</a></li>
+    <li><a href="annee_2029.html" class="active">Année 2029</a></li>
+    <li><a href="annee_2030.html" class="active">Année 2030</a></li>
+    <li><a href="annee_2031.html" class="active">Année 2031</a></li>
+    <li><a href="annee_2032.html" class="active">Année 2032</a></li>
+    <li><a href="annee_2033.html" class="active">Année 2033</a></li>
+    <li><a href="annee_2034.html" class="active">Année 2034</a></li>
+    <li><a href="annee_2035.html" class="active">Année 2035</a></li>
+    <li><a href="annee_2036.html" class="active">Année 2036</a></li>
+    <li><a href="annee_2037.html" class="active">Année 2037</a></li>
+    <li><a href="annee_2038.html" class="active">Année 2038</a></li>
+    <li><a href="annee_2039.html" class="active">Année 2039</a></li>
+    <li><a href="annee_2040.html" class="active">Année 2040</a></li>
+    <li><a href="annee_2041.html" class="active">Année 2041</a></li>
+    <li><a href="annee_2042.html" class="active">Année 2042</a></li>
+    <li><a href="annee_2043.html" class="active">Année 2043</a></li>
+    <li><a href="annee_2044.html" class="active">Année 2044</a></li>
+    <li><a href="annee_2045.html" class="active">Année 2045</a></li>
+    <li><a href="annee_2046.html" class="active">Année 2046</a></li>
+</ul>
+
+<script>
+(function() {
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('navMenu');
+    const overlay = document.getElementById('navOverlay');
+    function close() { btn.classList.remove('active'); menu.classList.remove('active'); overlay.classList.remove('active'); }
+    btn.addEventListener('click', () => { btn.classList.toggle('active'); menu.classList.toggle('active'); overlay.classList.toggle('active'); });
+    overlay.addEventListener('click', close);
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
+</script>
+</body>
+</html>

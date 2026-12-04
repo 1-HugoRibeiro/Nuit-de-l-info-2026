@@ -80,6 +80,17 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+    const foretArtificielle = {
+        titre:"Création d'une forêt artificielle géante",
+        date:"2040",
+        description:"Projection : une vaste forêt pourrait être implantée dans une région touchée par la désertification.",
+        image:"assets/png/foret.png",
+        alt:"Vue aérienne d'une vaste forêt dense éclairée par le soleil.",
+        lien:"",
+};
+    const reussites = [
+        foretArtificielle
+        ];
 </script>
 </body>
 </html>

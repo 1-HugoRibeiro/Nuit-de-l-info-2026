@@ -80,6 +80,16 @@
     const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
+const ordinateurQuantique = {
+        titre:"Percée majeure en informatique quantique",
+        date:"2035",
+        description:"Projection : un ordinateur quantique pourrait résoudre un problème scientifique jusque-là inaccessible.",
+        image:"assets/png/ordinateur-quantique.png",
+        alt:"Ordinateur quantique composé de câblages et de circuits suspendus.",
+        lien:"",
+};
+
+const reussites = [ordinateurQuantique];
 </script>
 </body>
 </html>
